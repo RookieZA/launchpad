@@ -203,20 +203,6 @@ export default function Home({ posts }: HomeProps) {
     }
   ];
 
-  const trendingTopics = [
-    { tag: 'homelab', tweets: '12.3K' },
-    { tag: 'selfhosted', tweets: '8.7K' },
-    { tag: 'devops', tweets: '15.2K' },
-    { tag: 'proxmox', tweets: '3.1K' },
-    { tag: 'docker', tweets: '24.8K' },
-  ];
-
-  const whoToFollow = [
-    { name: 'TechnoTim', username: 'TechnoTimLive', description: 'Homelab & Self-Hosting Content' },
-    { name: 'NetworkChuck', username: 'NetworkChuck_', description: 'Networking & IT Education' },
-    { name: 'Jeff Geerling', username: 'geerlingguy', description: 'Ansible & Infrastructure' },
-  ];
-
   return (
     <>
       <Head>

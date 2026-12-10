@@ -1,22 +1,29 @@
 import { Sun, Moon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+
+// The data-theme attribute on <html> is the source of truth for the current theme
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+};
+const getSnapshot = () => document.documentElement.getAttribute('data-theme') === 'dark';
+const getServerSnapshot = () => false;
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
     // Check for system preference
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const storedTheme = localStorage.getItem('theme');
     const initialTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
-    
-    setIsDark(initialTheme === 'dark');
+
     document.documentElement.setAttribute('data-theme', initialTheme);
   }, []);
 
   const toggleTheme = () => {
     const newTheme = isDark ? 'light' : 'dark';
-    setIsDark(!isDark);
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
   };
